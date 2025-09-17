@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - SenaClub{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="bg-success text-white p-4 rounded">
+                <h1 class="mb-2">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </h1>
+                <p class="mb-0">Bienvenido, <strong>{{ user.username }}</strong>. Gestiona el sistema educativo desde aquí.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-4 col-md-6">
+            <div class="card border-primary h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-people-fill text-primary display-4 mb-3"></i>
+                    <h5 class="card-title">Estudiantes</h5>
+                    <p class="card-text">Gestionar estudiantes inscritos</p>
+                    <a href="#" class="btn btn-primary">
+                        <i class="bi bi-person-plus"></i> Gestionar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+            <div class="card border-warning h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-book-fill text-warning display-4 mb-3"></i>
+                    <h5 class="card-title">Cursos</h5>
+                    <p class="card-text">Administrar cursos y programas</p>
+                    <a href="#" class="btn btn-warning">
+                        <i class="bi bi-plus-circle"></i> Gestionar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+            <div class="card border-info h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-badge-fill text-info display-4 mb-3"></i>
+                    <h5 class="card-title">Profesores</h5>
+                    <p class="card-text">Gestionar equipo docente</p>
+                    <a href="#" class="btn btn-info">
+                        <i class="bi bi-person-plus-fill"></i> Gestionar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-clock-history"></i> Actividad Reciente
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info" role="alert">
+                        <i class="bi bi-info-circle"></i> 
+                        <strong>Sistema en desarrollo:</strong> Las funcionalidades CRUD de estudiantes, 
+                        cursos y profesores estarán disponibles en los próximos sprints del desarrollo.
+                    </div>
+                    
+                    <div class="list-group">
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Sistema iniciado</h6>
+                                <small>Ahora</small>
+                            </div>
+                            <p class="mb-1">El sistema SenaClub ha sido configurado correctamente.</p>
+                            <small>Autenticación funcionando correctamente.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

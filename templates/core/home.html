@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - SenaClub{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Hero Section -->
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <div class="p-4">
+                <h1 class="display-4 fw-bold text-success mb-4">
+                    <i class="bi bi-mortarboard-fill"></i> Bienvenido a SenaClub
+                </h1>
+                <p class="lead mb-4">
+                    Sistema de gestión educativa diseñado para facilitar el aprendizaje 
+                    y la administración académica del SENA. Gestiona estudiantes, cursos 
+                    y profesores de manera eficiente.
+                </p>
+                {% if not user.is_authenticated %}
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    <a href="{% url 'register' %}" class="btn btn-sena btn-lg px-4 me-md-2">
+                        <i class="bi bi-person-plus"></i> Registrarse
+                    </a>
+                    <a href="{% url 'login' %}" class="btn btn-outline-success btn-lg px-4">
+                        <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                    </a>
+                </div>
+                {% else %}
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    <a href="{% url 'dashboard' %}" class="btn btn-sena btn-lg px-4">
+                        <i class="bi bi-speedometer2"></i> Ir al Dashboard
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="text-center">
+                <i class="bi bi-people-fill text-success" style="font-size: 15rem; opacity: 0.1;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 border-success shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-people-fill text-success display-4 mb-3"></i>
+                    <h5 class="card-title">Gestión de Estudiantes</h5>
+                    <p class="card-text">
+                        Administra perfiles de estudiantes, inscripciones y seguimiento académico.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-success shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-book-fill text-success display-4 mb-3"></i>
+                    <h5 class="card-title">Gestión de Cursos</h5>
+                    <p class="card-text">
+                        Crea y administra cursos, programas y contenidos educativos.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-success shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-badge-fill text-success display-4 mb-3"></i>
+                    <h5 class="card-title">Gestión de Profesores</h5>
+                    <p class="card-text">
+                        Administra perfiles de instructores y asignaciones de cursos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Section -->
+    {% if user.is_authenticated %}
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-success" role="alert">
+                <h4 class="alert-heading">
+                    <i class="bi bi-check-circle-fill"></i> ¡Bienvenido, {{ user.username }}!
+                </h4>
+                <p>
+                    Has iniciado sesión correctamente. Puedes acceder a todas las funcionalidades 
+                    del sistema desde tu dashboard.
+                </p>
+                <hr>
+                <a href="{% url 'dashboard' %}" class="btn btn-success">
+                    <i class="bi bi-speedometer2"></i> Ir al Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
