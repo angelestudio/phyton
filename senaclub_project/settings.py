@@ -27,6 +27,13 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
+# CSRF Configuration for Replit environment
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.replit.dev',
+    'https://*.spock.replit.dev',
+    'https://22e55d7f-5663-4a89-8627-2ba2cb8a2ac5-00-1yf78ycjt3ghm.spock.replit.dev',
+]
+
 
 # Application definition
 
@@ -128,3 +135,19 @@ LOGOUT_REDIRECT_URL = 'home'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Email configuration
+# For development: emails are printed to console
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# For production, uncomment and configure these settings:
+# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+# EMAIL_HOST = 'smtp.gmail.com'  # or your SMTP server
+# EMAIL_PORT = 587
+# EMAIL_USE_TLS = True
+# EMAIL_HOST_USER = 'your-email@gmail.com'
+# EMAIL_HOST_PASSWORD = 'your-app-password'
+# DEFAULT_FROM_EMAIL = 'your-email@gmail.com'
+
+# Development default (will show in console)
+DEFAULT_FROM_EMAIL = 'noreply@senaclub.edu.co'

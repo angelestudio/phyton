@@ -49,6 +49,11 @@
                     </form>
                     
                     <div class="text-center mt-3">
+                        <div class="mb-2">
+                            <a href="{% url 'password_reset' %}" class="btn btn-link text-warning">
+                                <i class="bi bi-key"></i> ¿Olvidaste tu contraseña?
+                            </a>
+                        </div>
                         <p class="mb-0">¿No tienes una cuenta?</p>
                         <a href="{% url 'register' %}" class="btn btn-link">
                             <i class="bi bi-person-plus"></i> Regístrate aquí

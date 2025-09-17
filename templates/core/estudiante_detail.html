@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ estudiante.nombre_completo }} - Detalle Estudiante{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'estudiante_list' %}">Estudiantes</a></li>
+                    <li class="breadcrumb-item active">{{ estudiante.codigo_estudiante }}</li>
+                </ol>
+            </nav>
+            <h1><i class="bi bi-person-circle text-primary"></i> {{ estudiante.nombre_completo }}</h1>
+            <p class="text-muted">Información detallada del estudiante</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <div class="btn-group" role="group">
+                <a href="{% url 'estudiante_update' estudiante.pk %}" class="btn btn-warning">
+                    <i class="bi bi-pencil"></i> Editar
+                </a>
+                <a href="{% url 'estudiante_delete' estudiante.pk %}" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Eliminar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Información Personal -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-person-fill"></i> Información Personal</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted">Código de Estudiante</label>
+                            <p class="fw-bold"><code>{{ estudiante.codigo_estudiante }}</code></p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted">Estado</label>
+                            <p>
+                                <span class="badge {% if estudiante.estado == 'activo' %}bg-success{% elif estudiante.estado == 'graduado' %}bg-info{% elif estudiante.estado == 'retirado' %}bg-danger{% else %}bg-secondary{% endif %} fs-6">
+                                    {{ estudiante.get_estado_display }}
+                                </span>
+                            </p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted">Nombres</label>
+                            <p class="fw-bold">{{ estudiante.usuario.first_name }}</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted">Apellidos</label>
+                            <p class="fw-bold">{{ estudiante.usuario.last_name }}</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted">Tipo de Documento</label>
+                            <p>{{ estudiante.get_tipo_documento_display }}</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted">Número de Documento</label>
+                            <p><code>{{ estudiante.numero_documento }}</code></p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted">Fecha de Nacimiento</label>
+                            <p>{{ estudiante.fecha_nacimiento|date:"d/m/Y" }}</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted">Edad</label>
+                            <p>{{ estudiante.edad }} años</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted">Género</label>
+                            <p>{{ estudiante.get_genero_display }}</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted">Fecha de Ingreso</label>
+                            <p>{{ estudiante.fecha_ingreso|date:"d/m/Y" }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Información de Contacto -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-telephone-fill"></i> Información de Contacto</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label text-muted">Correo Electrónico</label>
+                            <p><a href="mailto:{{ estudiante.usuario.email }}">{{ estudiante.usuario.email }}</a></p>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-muted">Teléfono</label>
+                            <p>{{ estudiante.telefono|default:"No registrado" }}</p>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-muted">Dirección</label>
+                            <p>{{ estudiante.direccion|default:"No registrada" }}</p>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <h6 class="text-warning"><i class="bi bi-exclamation-triangle-fill"></i> Contacto de Emergencia</h6>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label text-muted">Nombre</label>
+                            <p>{{ estudiante.contacto_emergencia_nombre|default:"No registrado" }}</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted">Teléfono</label>
+                            <p>{{ estudiante.contacto_emergencia_telefono|default:"No registrado" }}</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted">Relación</label>
+                            <p>{{ estudiante.contacto_emergencia_relacion|default:"No especificada" }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inscripciones -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-book-fill text-success"></i> Inscripciones a Cursos
+                        <span class="badge bg-success ms-2">{{ inscripciones.count }}</span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if inscripciones %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Curso</th>
+                                    <th>Profesor</th>
+                                    <th>Fecha Inscripción</th>
+                                    <th>Estado</th>
+                                    <th>Calificación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for inscripcion in inscripciones %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ inscripcion.curso.nombre }}</strong><br>
+                                        <small class="text-muted">{{ inscripcion.curso.codigo_curso }}</small>
+                                    </td>
+                                    <td>{{ inscripcion.curso.profesor.nombre_completo }}</td>
+                                    <td>{{ inscripcion.fecha_inscripcion|date:"d/m/Y" }}</td>
+                                    <td>
+                                        <span class="badge {% if inscripcion.estado == 'activa' %}bg-success{% elif inscripcion.estado == 'completada' %}bg-info{% elif inscripcion.estado == 'retirada' %}bg-danger{% else %}bg-warning{% endif %}">
+                                            {{ inscripcion.get_estado_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {% if inscripcion.calificacion_final %}
+                                        <span class="badge {% if inscripcion.esta_aprobada %}bg-success{% else %}bg-danger{% endif %} fs-6">
+                                            {{ inscripcion.calificacion_final }}
+                                        </span>
+                                        {% else %}
+                                        <span class="text-muted">Pendiente</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-3">
+                        <i class="bi bi-book text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2">Este estudiante no tiene inscripciones registradas.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Información del Sistema -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-light">
+                <div class="card-body py-2">
+                    <small class="text-muted">
+                        <i class="bi bi-clock"></i> Creado: {{ estudiante.fecha_creacion|date:"d/m/Y H:i" }} | 
+                        Actualizado: {{ estudiante.fecha_actualizacion|date:"d/m/Y H:i" }}
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ action }} Estudiante - SenaClub{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'estudiante_list' %}">Estudiantes</a></li>
+                    {% if estudiante %}
+                    <li class="breadcrumb-item"><a href="{% url 'estudiante_detail' estudiante.pk %}">{{ estudiante.codigo_estudiante }}</a></li>
+                    <li class="breadcrumb-item active">Editar</li>
+                    {% else %}
+                    <li class="breadcrumb-item active">Crear</li>
+                    {% endif %}
+                </ol>
+            </nav>
+            <h1>
+                <i class="bi bi-person-{% if estudiante %}gear{% else %}plus{% endif %} text-primary"></i> 
+                {{ action }} Estudiante
+            </h1>
+            <p class="text-muted">
+                {% if estudiante %}
+                Actualizar información del estudiante {{ estudiante.codigo_estudiante }}
+                {% else %}
+                Registrar nuevo estudiante en el sistema
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <!-- Formulario -->
+    <form method="post" novalidate>
+        {% csrf_token %}
+        
+        <!-- Información Personal -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-person-fill"></i> Información Personal</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="{{ form.first_name.id_for_label }}" class="form-label">{{ form.first_name.label }}</label>
+                        {{ form.first_name }}
+                        {% if form.first_name.errors %}
+                        <div class="text-danger small">{{ form.first_name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.last_name.id_for_label }}" class="form-label">{{ form.last_name.label }}</label>
+                        {{ form.last_name }}
+                        {% if form.last_name.errors %}
+                        <div class="text-danger small">{{ form.last_name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.tipo_documento.id_for_label }}" class="form-label">{{ form.tipo_documento.label }}</label>
+                        {{ form.tipo_documento }}
+                        {% if form.tipo_documento.errors %}
+                        <div class="text-danger small">{{ form.tipo_documento.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.numero_documento.id_for_label }}" class="form-label">{{ form.numero_documento.label }}</label>
+                        {{ form.numero_documento }}
+                        {% if form.numero_documento.errors %}
+                        <div class="text-danger small">{{ form.numero_documento.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.fecha_nacimiento.id_for_label }}" class="form-label">{{ form.fecha_nacimiento.label }}</label>
+                        {{ form.fecha_nacimiento }}
+                        {% if form.fecha_nacimiento.errors %}
+                        <div class="text-danger small">{{ form.fecha_nacimiento.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.genero.id_for_label }}" class="form-label">{{ form.genero.label }}</label>
+                        {{ form.genero }}
+                        {% if form.genero.errors %}
+                        <div class="text-danger small">{{ form.genero.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Información de Contacto -->
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-telephone-fill"></i> Información de Contacto</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="{{ form.email.id_for_label }}" class="form-label">{{ form.email.label }}</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                        <div class="text-danger small">{{ form.email.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.telefono.id_for_label }}" class="form-label">{{ form.telefono.label }}</label>
+                        {{ form.telefono }}
+                        {% if form.telefono.errors %}
+                        <div class="text-danger small">{{ form.telefono.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-12">
+                        <label for="{{ form.direccion.id_for_label }}" class="form-label">{{ form.direccion.label }}</label>
+                        {{ form.direccion }}
+                        {% if form.direccion.errors %}
+                        <div class="text-danger small">{{ form.direccion.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Información Académica -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-mortarboard-fill"></i> Información Académica</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="{{ form.codigo_estudiante.id_for_label }}" class="form-label">{{ form.codigo_estudiante.label }}</label>
+                        {{ form.codigo_estudiante }}
+                        {% if form.codigo_estudiante.errors %}
+                        <div class="text-danger small">{{ form.codigo_estudiante.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.fecha_ingreso.id_for_label }}" class="form-label">{{ form.fecha_ingreso.label }}</label>
+                        {{ form.fecha_ingreso }}
+                        {% if form.fecha_ingreso.errors %}
+                        <div class="text-danger small">{{ form.fecha_ingreso.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.estado.id_for_label }}" class="form-label">{{ form.estado.label }}</label>
+                        {{ form.estado }}
+                        {% if form.estado.errors %}
+                        <div class="text-danger small">{{ form.estado.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contacto de Emergencia -->
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle-fill"></i> Contacto de Emergencia</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="{{ form.contacto_emergencia_nombre.id_for_label }}" class="form-label">{{ form.contacto_emergencia_nombre.label }}</label>
+                        {{ form.contacto_emergencia_nombre }}
+                        {% if form.contacto_emergencia_nombre.errors %}
+                        <div class="text-danger small">{{ form.contacto_emergencia_nombre.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.contacto_emergencia_telefono.id_for_label }}" class="form-label">{{ form.contacto_emergencia_telefono.label }}</label>
+                        {{ form.contacto_emergencia_telefono }}
+                        {% if form.contacto_emergencia_telefono.errors %}
+                        <div class="text-danger small">{{ form.contacto_emergencia_telefono.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.contacto_emergencia_relacion.id_for_label }}" class="form-label">{{ form.contacto_emergencia_relacion.label }}</label>
+                        {{ form.contacto_emergencia_relacion }}
+                        {% if form.contacto_emergencia_relacion.errors %}
+                        <div class="text-danger small">{{ form.contacto_emergencia_relacion.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <a href="{% if estudiante %}{% url 'estudiante_detail' estudiante.pk %}{% else %}{% url 'estudiante_list' %}{% endif %}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-{% if estudiante %}check{% else %}plus{% endif %}-circle"></i> 
+                            {{ action }} Estudiante
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+// Auto-generar código de estudiante basado en documento (solo para crear)
+{% if not estudiante %}
+document.getElementById('id_numero_documento').addEventListener('input', function() {
+    const documento = this.value;
+    const codigoField = document.getElementById('id_codigo_estudiante');
+    if (documento && !codigoField.value) {
+        codigoField.value = 'EST-' + documento;
+    }
+});
+{% endif %}
+</script>
+{% endblock %}

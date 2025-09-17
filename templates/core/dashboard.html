@@ -16,17 +16,89 @@
         </div>
     </div>
 
+    <!-- Estadísticas -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-3 col-md-6">
+            <div class="card bg-primary text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Estudiantes Activos</h6>
+                            <h2 class="mb-0">{{ total_estudiantes }}</h2>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-people-fill display-4 opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            <div class="card bg-success text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Profesores Activos</h6>
+                            <h2 class="mb-0">{{ total_profesores }}</h2>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-person-badge-fill display-4 opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            <div class="card bg-warning text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Cursos Activos</h6>
+                            <h2 class="mb-0">{{ total_cursos }}</h2>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-book-fill display-4 opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            <div class="card bg-info text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Inscripciones</h6>
+                            <h2 class="mb-0">{{ total_inscripciones }}</h2>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-journal-check display-4 opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Quick Actions -->
     <div class="row g-4 mb-5">
         <div class="col-lg-4 col-md-6">
             <div class="card border-primary h-100">
                 <div class="card-body text-center">
                     <i class="bi bi-people-fill text-primary display-4 mb-3"></i>
-                    <h5 class="card-title">Estudiantes</h5>
-                    <p class="card-text">Gestionar estudiantes inscritos</p>
-                    <a href="#" class="btn btn-primary">
-                        <i class="bi bi-person-plus"></i> Gestionar
-                    </a>
+                    <h5 class="card-title">Gestión de Estudiantes</h5>
+                    <p class="card-text">Administrar estudiantes inscritos</p>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'estudiante_list' %}" class="btn btn-primary">
+                            <i class="bi bi-list-ul"></i> Ver Estudiantes
+                        </a>
+                        <a href="{% url 'estudiante_create' %}" class="btn btn-outline-primary">
+                            <i class="bi bi-person-plus"></i> Agregar Estudiante
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -35,11 +107,16 @@
             <div class="card border-warning h-100">
                 <div class="card-body text-center">
                     <i class="bi bi-book-fill text-warning display-4 mb-3"></i>
-                    <h5 class="card-title">Cursos</h5>
+                    <h5 class="card-title">Gestión de Cursos</h5>
                     <p class="card-text">Administrar cursos y programas</p>
-                    <a href="#" class="btn btn-warning">
-                        <i class="bi bi-plus-circle"></i> Gestionar
-                    </a>
+                    <div class="d-grid gap-2">
+                        <a href="#" class="btn btn-warning">
+                            <i class="bi bi-list-ul"></i> Ver Cursos
+                        </a>
+                        <a href="#" class="btn btn-outline-warning">
+                            <i class="bi bi-plus-circle"></i> Agregar Curso
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -48,11 +125,16 @@
             <div class="card border-info h-100">
                 <div class="card-body text-center">
                     <i class="bi bi-person-badge-fill text-info display-4 mb-3"></i>
-                    <h5 class="card-title">Profesores</h5>
+                    <h5 class="card-title">Gestión de Profesores</h5>
                     <p class="card-text">Gestionar equipo docente</p>
-                    <a href="#" class="btn btn-info">
-                        <i class="bi bi-person-plus-fill"></i> Gestionar
-                    </a>
+                    <div class="d-grid gap-2">
+                        <a href="#" class="btn btn-info">
+                            <i class="bi bi-list-ul"></i> Ver Profesores
+                        </a>
+                        <a href="#" class="btn btn-outline-info">
+                            <i class="bi bi-person-plus-fill"></i> Agregar Profesor
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -68,10 +150,10 @@
                     </h5>
                 </div>
                 <div class="card-body">
-                    <div class="alert alert-info" role="alert">
-                        <i class="bi bi-info-circle"></i> 
-                        <strong>Sistema en desarrollo:</strong> Las funcionalidades CRUD de estudiantes, 
-                        cursos y profesores estarán disponibles en los próximos sprints del desarrollo.
+                    <div class="alert alert-success" role="alert">
+                        <i class="bi bi-check-circle"></i> 
+                        <strong>¡Gestión de Estudiantes Disponible!</strong> Ya puedes administrar estudiantes 
+                        completos. Las funcionalidades de cursos y profesores estarán disponibles en los próximos sprints.
                     </div>
                     
                     <div class="list-group">
