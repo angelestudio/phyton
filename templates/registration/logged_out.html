@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Sesión Cerrada - SenaClub{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="alert alert-info text-center shadow">
+                <h2 class="mb-3"><i class="bi bi-box-arrow-right"></i> Sesión cerrada</h2>
+                <p>Has cerrado sesión correctamente.</p>
+                <a href="{% url 'login' %}" class="btn btn-sena mt-3">
+                    <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión nuevamente
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

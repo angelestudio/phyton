@@ -6,8 +6,10 @@ from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.db import transaction
-from .models import Estudiante, Profesor, Curso, Inscripcion
-from .forms import EstudianteForm, ProfesorForm, CursoForm, InscripcionForm
+from django.http import HttpResponseForbidden
+
+from .models import Estudiante, Profesor, Curso, Inscripcion, Post
+from .forms import EstudianteForm, ProfesorForm, CursoForm, InscripcionForm, PostForm
 
 
 def home(request):
@@ -52,7 +54,9 @@ def register(request):
     return render(request, 'registration/register.html', {'form': form})
 
 
+# -------------------------
 # CRUD de Estudiantes
+# -------------------------
 @login_required
 def estudiante_list(request):
     """Lista de estudiantes con búsqueda y paginación"""
@@ -176,3 +180,55 @@ def estudiante_delete(request, pk):
         'inscripciones_activas': inscripciones_activas,
     }
     return render(request, 'core/estudiante_confirm_delete.html', context)
+
+
+# -------------------------
+# Vistas para Posts
+# -------------------------
+@login_required
+def posts_list(request):
+    """
+    Lista de posts: muestra título, contenido, autor y hora de publicación.
+    Paginación incluida (10 por página).
+    """
+    posts_qs = Post.objects.select_related('author').all()
+    paginator = Paginator(posts_qs, 10)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    return render(request, 'core/posts_list.html', {'page_obj': page_obj, 'posts': page_obj.object_list})
+
+
+@login_required
+def post_create(request):
+    """Crear un nuevo post; el autor será request.user"""
+    if request.method == 'POST':
+        form = PostForm(request.POST)
+        if form.is_valid():
+            post = form.save(commit=False)
+            post.author = request.user
+            post.save()
+            messages.success(request, 'Post creado correctamente.')
+            return redirect('posts_list')
+        else:
+            messages.error(request, 'Por favor corrige los errores en el formulario.')
+    else:
+        form = PostForm()
+    return render(request, 'core/post_form.html', {'form': form})
+
+
+@login_required
+def post_delete(request, pk):
+    """
+    Eliminar un post.
+    Solo puede eliminarlo el autor o un staff (is_staff).
+    """
+    post = get_object_or_404(Post, pk=pk)
+    if not (request.user == post.author or request.user.is_staff):
+        return HttpResponseForbidden("No tienes permiso para eliminar este post.")
+    if request.method == 'POST':
+        post.delete()
+        messages.success(request, 'Post eliminado.')
+        return redirect('posts_list')
+    # Mostrar confirmación (opcional)
+    return render(request, 'core/post_confirm_delete.html', {'post': post})

@@ -10,7 +10,9 @@ from django.template.loader import render_to_string
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from django.conf import settings
-
+from django.urls import path
+from django.contrib.auth import views as auth_views
+from . import views
 
 def generate_secure_password(length=12):
     """
@@ -87,3 +89,5 @@ def send_password_reset_email(user, request=None):
     except Exception as e:
         print(f"Error sending password reset email: {e}")
         return False
+    
+

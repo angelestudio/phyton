@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar Eliminación - SenaClub{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0"><i class="bi bi-trash"></i> Confirmar eliminación</h5>
+        </div>
+        <div class="card-body">
+            <p>¿Estás seguro de que deseas eliminar el post "<strong>{{ post.title }}</strong>"?</p>
+            <form method="post">
+                {% csrf_token %}
+                <a href="{% url 'posts_list' %}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

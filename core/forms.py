@@ -3,10 +3,21 @@ from django.contrib.auth.models import User
 from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import ValidationError
 from django.db import transaction
-from .models import Estudiante, Profesor, Curso, Inscripcion
+from .models import Estudiante, Profesor, Curso, Inscripcion, Post
 from .utils import generate_secure_password, send_password_reset_email
 
 
+
+class PostForm(forms.ModelForm):
+    class Meta:
+        model = Post
+        fields = ['title', 'content']
+        widgets = {
+            'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Título'}),
+            'content': forms.Textarea(attrs={'class': 'form-control', 'rows': 5, 'placeholder': 'Escribe tu post...'}),
+        }
+
+        
 class EstudianteForm(forms.ModelForm):
     """Formulario para crear y editar estudiantes"""
     

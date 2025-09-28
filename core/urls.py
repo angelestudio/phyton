@@ -9,6 +9,10 @@ urlpatterns = [
     path('register/', views.register, name='register'),
     path('login/', auth_views.LoginView.as_view(template_name='registration/login.html'), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('posts/', views.posts_list, name='posts_list'),
+    path('posts/crear/', views.post_create, name='post_create'),
+    path('posts/<int:pk>/eliminar/', views.post_delete, name='post_delete'),
+
     
     # Password reset URLs
     path('password_reset/', auth_views.PasswordResetView.as_view(

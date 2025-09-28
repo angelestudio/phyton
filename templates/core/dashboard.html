@@ -3,31 +3,31 @@
 {% block title %}Dashboard - SenaClub{% endblock %}
 
 {% block content %}
-<div class="container my-4">
-    <!-- Header -->
+<div class="container-fluid px-4 py-3" style="background-color: #f8f9fa; min-height: 100vh;">
+    <!-- Header con diseño moderno -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="bg-success text-white p-4 rounded">
-                <h1 class="mb-2">
-                    <i class="bi bi-speedometer2"></i> Dashboard
+            <div class="bg-success text-white p-4 rounded-4 shadow-sm">
+                <h1 class="mb-2 fw-bold">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
                 </h1>
-                <p class="mb-0">Bienvenido, <strong>{{ user.username }}</strong>. Gestiona el sistema educativo desde aquí.</p>
+                <p class="mb-0 opacity-90">Bienvenido, <strong>{{ user.username }}</strong>. Gestiona el sistema educativo desde aquí.</p>
             </div>
         </div>
     </div>
 
-    <!-- Estadísticas -->
+    <!-- Estadísticas con diseño moderno -->
     <div class="row g-4 mb-5">
         <div class="col-lg-3 col-md-6">
-            <div class="card bg-primary text-white h-100">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
+            <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #4285f4, #3b82f6); border-radius: 15px;">
+                <div class="card-body p-4 text-white">
+                    <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h6 class="card-title">Estudiantes Activos</h6>
-                            <h2 class="mb-0">{{ total_estudiantes }}</h2>
+                            <h6 class="card-title mb-2 opacity-90 fw-normal">Estudiantes Activos</h6>
+                            <h1 class="mb-0 fw-bold">{{ total_estudiantes }}</h1>
                         </div>
-                        <div class="align-self-center">
-                            <i class="bi bi-people-fill display-4 opacity-75"></i>
+                        <div class="text-end">
+                            <i class="bi bi-people-fill" style="font-size: 3rem; opacity: 0.3;"></i>
                         </div>
                     </div>
                 </div>
@@ -35,15 +35,15 @@
         </div>
         
         <div class="col-lg-3 col-md-6">
-            <div class="card bg-success text-white h-100">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
+            <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #34a853, #22c55e); border-radius: 15px;">
+                <div class="card-body p-4 text-white">
+                    <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h6 class="card-title">Profesores Activos</h6>
-                            <h2 class="mb-0">{{ total_profesores }}</h2>
+                            <h6 class="card-title mb-2 opacity-90 fw-normal">Profesores Activos</h6>
+                            <h1 class="mb-0 fw-bold">{{ total_profesores }}</h1>
                         </div>
-                        <div class="align-self-center">
-                            <i class="bi bi-person-badge-fill display-4 opacity-75"></i>
+                        <div class="text-end">
+                            <i class="bi bi-person-badge-fill" style="font-size: 3rem; opacity: 0.3;"></i>
                         </div>
                     </div>
                 </div>
@@ -51,15 +51,15 @@
         </div>
         
         <div class="col-lg-3 col-md-6">
-            <div class="card bg-warning text-white h-100">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
+            <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #fbbc04, #f59e0b); border-radius: 15px;">
+                <div class="card-body p-4 text-white">
+                    <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h6 class="card-title">Cursos Activos</h6>
-                            <h2 class="mb-0">{{ total_cursos }}</h2>
+                            <h6 class="card-title mb-2 opacity-90 fw-normal">Cursos Activos</h6>
+                            <h1 class="mb-0 fw-bold">{{ total_cursos }}</h1>
                         </div>
-                        <div class="align-self-center">
-                            <i class="bi bi-book-fill display-4 opacity-75"></i>
+                        <div class="text-end">
+                            <i class="bi bi-book-fill" style="font-size: 3rem; opacity: 0.3;"></i>
                         </div>
                     </div>
                 </div>
@@ -67,15 +67,15 @@
         </div>
         
         <div class="col-lg-3 col-md-6">
-            <div class="card bg-info text-white h-100">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
+            <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #1da1f2, #06b6d4); border-radius: 15px;">
+                <div class="card-body p-4 text-white">
+                    <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h6 class="card-title">Inscripciones</h6>
-                            <h2 class="mb-0">{{ total_inscripciones }}</h2>
+                            <h6 class="card-title mb-2 opacity-90 fw-normal">Inscripciones</h6>
+                            <h1 class="mb-0 fw-bold">{{ total_inscripciones }}</h1>
                         </div>
-                        <div class="align-self-center">
-                            <i class="bi bi-journal-check display-4 opacity-75"></i>
+                        <div class="text-end">
+                            <i class="bi bi-journal-check" style="font-size: 3rem; opacity: 0.3;"></i>
                         </div>
                     </div>
                 </div>
@@ -83,87 +83,130 @@
         </div>
     </div>
 
-    <!-- Quick Actions -->
+    <!-- Quick Actions con diseño moderno -->
     <div class="row g-4 mb-5">
-        <div class="col-lg-4 col-md-6">
-            <div class="card border-primary h-100">
-                <div class="card-body text-center">
-                    <i class="bi bi-people-fill text-primary display-4 mb-3"></i>
-                    <h5 class="card-title">Gestión de Estudiantes</h5>
-                    <p class="card-text">Administrar estudiantes inscritos</p>
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 15px;">
+                <div class="card-body text-center p-4">
+                    <div class="mb-4">
+                        <div class="d-inline-flex p-3 rounded-circle" style="background-color: #e3f2fd;">
+                            <i class="bi bi-people-fill text-primary" style="font-size: 2rem;"></i>
+                        </div>
+                    </div>
+                    <h5 class="card-title fw-bold mb-2">Gestión de Estudiantes</h5>
+                    <p class="card-text text-muted small mb-4">Administrar estudiantes inscritos</p>
                     <div class="d-grid gap-2">
-                        <a href="{% url 'estudiante_list' %}" class="btn btn-primary">
-                            <i class="bi bi-list-ul"></i> Ver Estudiantes
+                        <a href="{% url 'estudiante_list' %}" class="btn btn-primary rounded-pill fw-medium">
+                            <i class="bi bi-list-ul me-1"></i> Ver Estudiantes
                         </a>
-                        <a href="{% url 'estudiante_create' %}" class="btn btn-outline-primary">
-                            <i class="bi bi-person-plus"></i> Agregar Estudiante
+                        <a href="{% url 'estudiante_create' %}" class="btn btn-outline-primary rounded-pill fw-medium">
+                            <i class="bi bi-person-plus me-1"></i> Agregar Estudiante
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 15px;">
+                <div class="card-body text-center p-4">
+                    <div class="mb-4">
+                        <div class="d-inline-flex p-3 rounded-circle" style="background-color: #f3e5f5;">
+                            <i class="bi bi-newspaper text-secondary" style="font-size: 2rem;"></i>
+                        </div>
+                    </div>
+                    <h5 class="card-title fw-bold mb-2">Gestión de Posts</h5>
+                    <p class="card-text text-muted small mb-4">Administrar publicaciones y contenido</p>
+                    <div class="d-grid gap-2">
+                        <a href="http://127.0.0.1:8000/posts/" class="btn btn-secondary rounded-pill fw-medium">
+                            <i class="bi bi-list-ul me-1"></i> Ver Posts
+                        </a>
+                        <a href="http://127.0.0.1:8000/posts/" class="btn btn-outline-secondary rounded-pill fw-medium">
+                            <i class="bi bi-plus-circle me-1"></i> Gestionar Posts
                         </a>
                     </div>
                 </div>
             </div>
         </div>
         
-        <div class="col-lg-4 col-md-6">
-            <div class="card border-warning h-100">
-                <div class="card-body text-center">
-                    <i class="bi bi-book-fill text-warning display-4 mb-3"></i>
-                    <h5 class="card-title">Gestión de Cursos</h5>
-                    <p class="card-text">Administrar cursos y programas</p>
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 15px;">
+                <div class="card-body text-center p-4">
+                    <div class="mb-4">
+                        <div class="d-inline-flex p-3 rounded-circle" style="background-color: #fff3e0;">
+                            <i class="bi bi-book-fill text-warning" style="font-size: 2rem;"></i>
+                        </div>
+                    </div>
+                    <h5 class="card-title fw-bold mb-2">Gestión de Cursos</h5>
+                    <p class="card-text text-muted small mb-4">Administrar cursos y programas</p>
                     <div class="d-grid gap-2">
-                        <a href="#" class="btn btn-warning">
-                            <i class="bi bi-list-ul"></i> Ver Cursos
-                        </a>
-                        <a href="#" class="btn btn-outline-warning">
-                            <i class="bi bi-plus-circle"></i> Agregar Curso
-                        </a>
+                        <button class="btn btn-warning rounded-pill fw-medium" disabled>
+                            <i class="bi bi-list-ul me-1"></i> Ver Cursos
+                        </button>
+                        <button class="btn btn-outline-warning rounded-pill fw-medium" disabled>
+                            <i class="bi bi-plus-circle me-1"></i> Agregar Curso
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
         
-        <div class="col-lg-4 col-md-6">
-            <div class="card border-info h-100">
-                <div class="card-body text-center">
-                    <i class="bi bi-person-badge-fill text-info display-4 mb-3"></i>
-                    <h5 class="card-title">Gestión de Profesores</h5>
-                    <p class="card-text">Gestionar equipo docente</p>
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 15px;">
+                <div class="card-body text-center p-4">
+                    <div class="mb-4">
+                        <div class="d-inline-flex p-3 rounded-circle" style="background-color: #e0f7fa;">
+                            <i class="bi bi-person-badge-fill text-info" style="font-size: 2rem;"></i>
+                        </div>
+                    </div>
+                    <h5 class="card-title fw-bold mb-2">Gestión de Profesores</h5>
+                    <p class="card-text text-muted small mb-4">Gestionar equipo docente</p>
                     <div class="d-grid gap-2">
-                        <a href="#" class="btn btn-info">
-                            <i class="bi bi-list-ul"></i> Ver Profesores
-                        </a>
-                        <a href="#" class="btn btn-outline-info">
-                            <i class="bi bi-person-plus-fill"></i> Agregar Profesor
-                        </a>
+                        <button class="btn btn-info rounded-pill fw-medium" disabled>
+                            <i class="bi bi-list-ul me-1"></i> Ver Profesores
+                        </button>
+                        <button class="btn btn-outline-info rounded-pill fw-medium" disabled>
+                            <i class="bi bi-person-plus-fill me-1"></i> Agregar Profesor
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Recent Activity -->
+    <!-- Actividad Reciente con diseño moderno -->
     <div class="row">
         <div class="col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="mb-0">
-                        <i class="bi bi-clock-history"></i> Actividad Reciente
+            <div class="card border-0 shadow-sm" style="border-radius: 15px;">
+                <div class="card-header bg-transparent border-0 p-4">
+                    <h5 class="mb-0 fw-bold text-dark">
+                        <i class="bi bi-clock-history me-2"></i> Actividad Reciente
                     </h5>
                 </div>
-                <div class="card-body">
-                    <div class="alert alert-success" role="alert">
-                        <i class="bi bi-check-circle"></i> 
-                        <strong>¡Gestión de Estudiantes Disponible!</strong> Ya puedes administrar estudiantes 
-                        completos. Las funcionalidades de cursos y profesores estarán disponibles en los próximos sprints.
+                <div class="card-body p-4">
+                    <div class="alert alert-success border-0 rounded-3" role="alert" style="background: linear-gradient(135deg, #d4edda, #c3e6cb);">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-check-circle-fill me-2"></i> 
+                            <strong>¡Gestión de Estudiantes y Posts Disponible!</strong>
+                        </div>
+                        <p class="mb-0 small">Ya puedes administrar estudiantes completos y gestionar posts. Las funcionalidades de cursos y profesores estarán disponibles en los próximos sprints.</p>
                     </div>
                     
-                    <div class="list-group">
-                        <div class="list-group-item">
-                            <div class="d-flex w-100 justify-content-between">
-                                <h6 class="mb-1">Sistema iniciado</h6>
-                                <small>Ahora</small>
+                    <div class="bg-light rounded-3 p-3">
+                        <div class="d-flex align-items-start">
+                            <div class="me-3">
+                                <div class="bg-success rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="bi bi-gear-fill text-white"></i>
+                                </div>
                             </div>
-                            <p class="mb-1">El sistema SenaClub ha sido configurado correctamente.</p>
-                            <small>Autenticación funcionando correctamente.</small>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <h6 class="mb-0 fw-bold">Sistema iniciado</h6>
+                                    <small class="text-muted">Ahora</small>
+                                </div>
+                                <p class="mb-1 text-dark">El sistema SenaClub ha sido configurado correctamente.</p>
+                                <small class="text-muted">Autenticación funcionando correctamente.</small>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -171,4 +214,49 @@
         </div>
     </div>
 </div>
+
+<style>
+/* Estilos adicionales para el diseño moderno */
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+
+.btn {
+    transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.alert {
+    border-left: 4px solid #28a745;
+}
+
+@media (max-width: 768px) {
+    .container-fluid {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    .card-body {
+        padding: 1.5rem !important;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+}
+</style>
+
 {% endblock %}

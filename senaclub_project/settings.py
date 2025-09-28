@@ -27,7 +27,7 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
-# CSRF Configuration for Replit environment
+# CSRF Configuration for Replit environment (dev)
 CSRF_TRUSTED_ORIGINS = [
     'https://*.replit.dev',
     'https://*.spock.replit.dev',
@@ -44,6 +44,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # Humanize (para filtros como "naturaltime")
+    'django.contrib.humanize',
+
+    # Terceras y apps locales
     'django_bootstrap5',
     'core',
 ]
@@ -125,6 +130,10 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
+
+# (Opcional) en despliegue real configura STATIC_ROOT
+# STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 
 # Login URLs
 LOGIN_URL = 'login'
